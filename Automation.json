@@ -1,0 +1,685 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retrieves the current food inventory with available quantities from the Inventory sheet",
+        "documentId": {
+          "__rl": true,
+          "value": "194TDCh0L5sMbHWjABiyb-O_PxEkec-iLsTvuxqjUhas",
+          "mode": "list",
+          "cachedResultName": "Food_Delivery_System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/194TDCh0L5sMbHWjABiyb-O_PxEkec-iLsTvuxqjUhas/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Inventory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/194TDCh0L5sMbHWjABiyb-O_PxEkec-iLsTvuxqjUhas/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        272,
+        336
+      ],
+      "id": "b4973100-67e5-4ce1-8f7f-e7f46101a13f",
+      "name": "Get Inventory",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "X1AooBMdD7MA5yfl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retrieves frequently asked questions and answers from the FAQ sheet",
+        "documentId": {
+          "__rl": true,
+          "value": "194TDCh0L5sMbHWjABiyb-O_PxEkec-iLsTvuxqjUhas",
+          "mode": "list",
+          "cachedResultName": "Food_Delivery_System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/194TDCh0L5sMbHWjABiyb-O_PxEkec-iLsTvuxqjUhas/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 811034938,
+          "mode": "list",
+          "cachedResultName": "FAQ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/194TDCh0L5sMbHWjABiyb-O_PxEkec-iLsTvuxqjUhas/edit#gid=811034938"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        400,
+        336
+      ],
+      "id": "dfcea633-0a78-4a8b-b7fc-edc7defa190f",
+      "name": "Get FAQ",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "X1AooBMdD7MA5yfl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Saves new food order details to the Orders sheet. Use this tool immediately after collecting all order information (Name, Food Item, Quantity, Mobile Number, Gmail, Delivery Location). This tool will append the order with auto-generated Order ID, Date, Time, and Status as Confirmed.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "194TDCh0L5sMbHWjABiyb-O_PxEkec-iLsTvuxqjUhas",
+          "mode": "list",
+          "cachedResultName": "Food_Delivery_System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/194TDCh0L5sMbHWjABiyb-O_PxEkec-iLsTvuxqjUhas/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1367125078,
+          "mode": "list",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/194TDCh0L5sMbHWjABiyb-O_PxEkec-iLsTvuxqjUhas/edit#gid=1367125078"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $now.format('yyyy-MM-dd') }}",
+            "Order Time": "={{ $now.format('hh:mm:ss a') }}",
+            "Order ID": "={{ $fromAI('order_id', 'Generate unique order ID like ORD-' + $now.format('yyyyMMddHHmmss'), 'string') }}",
+            "Name": "={{ $fromAI('customer_name', 'Customer full name', 'string') }}",
+            "Food Item": "={{ $fromAI('food_item', 'Food item name from inventory', 'string') }}",
+            "Quantity": "={{ $fromAI('quantity', 'Order quantity as number', 'string') }}",
+            "Mobile Number": "={{ $fromAI('mobile_number', 'Customer mobile number', 'string') }}",
+            "Gmail": "={{ $fromAI('customer_email', 'Customer email address', 'string') }}",
+            "Delivery Location": "={{ $fromAI('delivery_location', 'Full delivery address', 'string') }}",
+            "Status": "Confirmed"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Order Time",
+              "displayName": "Order Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Order ID",
+              "displayName": "Order ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Food Item",
+              "displayName": "Food Item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Mobile Number",
+              "displayName": "Mobile Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Gmail",
+              "displayName": "Gmail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Delivery Location",
+              "displayName": "Delivery Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        512,
+        352
+      ],
+      "id": "43a2639d-427a-484f-82ee-5d3d6a6f5795",
+      "name": "Post Orders",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "X1AooBMdD7MA5yfl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -736,
+        144
+      ],
+      "id": "0f68df3e-5a40-4d44-8b09-7ef8974f4267",
+      "name": "When chat message received",
+      "webhookId": "c722a5f2-7993-453b-bd23-a06476e8b233"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -416,
+        288
+      ],
+      "id": "4940ec2c-7a56-406d-b9e4-9ccb873a46da",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "qgJgghFcqp86vvn1",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}",
+        "contextWindowLength": 20
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        144,
+        352
+      ],
+      "id": "b33d6c5e-c8f9-4d4e-a871-a5806434b7f9",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": "arcee-ai/trinity-large-preview:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        352
+      ],
+      "id": "15c7e38e-ba27-4755-878b-ddccf44ce43f",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "rNU5d18mwQu702Ei",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        112
+      ],
+      "id": "e063aeb4-39e4-4675-9b32-9f1f8b844457",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "b2345qSiI6FiDbMD",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Sends order confirmation email to customer with all order details. Use this AFTER successfully saving the order to the sheet.",
+        "sendTo": "={{ $fromAI('customer_email', 'Customer email address for order confirmation', 'string') }}",
+        "subject": "Order Confirmation - Satvify Cloud Kitchen",
+        "emailType": "text",
+        "message": "=Hello {{ $fromAI('customer_name', 'Customer name', 'string') }},\n\nThank you for ordering with Satvify Cloud Kitchen! 😊\nWe're happy to inform you that your order has been successfully confirmed.\n\nHere are your order details:\n\nOrder ID: {{ $fromAI('order_id', 'Order ID', 'string') }}\n\nFood Item: {{ $fromAI('food_item', 'Food item', 'string') }}\n\nQuantity: {{ $fromAI('quantity', 'Quantity', 'string') }}\n\nDelivery Location: {{ $fromAI('delivery_location', 'Delivery location', 'string') }}\n\nOrder Date & Time: {{ $now.format('yyyy-MM-dd hh:mm:ss a') }}\nOrder Status: Confirmed ✅\n\nOur kitchen team has started preparing your meal with care and freshness. 🍲\nYou will receive your order at the provided delivery location soon.\n\nIf you have any questions or need assistance, feel free to contact us:\n\n📧 Email: Namaste@satvify.in\n📞 Mobile: 9667899233\n🌐 Website: https://www.satvify.in/\n\nThank you for choosing Satvify Cloud Kitchen.\nWe look forward to serving you again! 🙏\n\nWarm regards,\nSatvify Cloud Kitchen\nhttps://www.satvify.in/",
+        "options": {}
+      },
+      "id": "a30fca37-ab53-4965-8283-cad43346ac38",
+      "name": "Send Order Email",
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        480
+      ],
+      "webhookId": "c6cedbe2-ad81-4a03-bfb5-430c41f6c3ae",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Gh6tbXjC2wwpBvzY",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "194TDCh0L5sMbHWjABiyb-O_PxEkec-iLsTvuxqjUhas",
+          "cachedResultName": "Food_Delivery_System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/194TDCh0L5sMbHWjABiyb-O_PxEkec-iLsTvuxqjUhas/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1367125078",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/194TDCh0L5sMbHWjABiyb-O_PxEkec-iLsTvuxqjUhas/edit#gid=1367125078"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Gmail": "={{ $fromAI('customer_email', 'Customer email address', 'string') }}",
+            "Name": "={{ $fromAI('customer_name', 'Customer name', 'string') }}",
+            "Date": "={{ $now.format('yyyy-MM-dd') }}",
+            "Order Time": "={{ $now.format('hh:mm:ss a') }}",
+            "Food Item": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Food_Item', ``, 'string') }}",
+            "Quantity": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Quantity', ``, 'string') }}",
+            "Mobile Number": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Mobile_Number', ``, 'string') }}",
+            "Status": "={{ $fromAI('Status', ``, 'string') }}",
+            "Delivery Location": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Delivery_Location', ``, 'string') }}",
+            "Order ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Order_ID', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Order Time",
+              "displayName": "Order Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Order ID",
+              "displayName": "Order ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Food Item",
+              "displayName": "Food Item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Mobile Number",
+              "displayName": "Mobile Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Gmail",
+              "displayName": "Gmail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Delivery Location",
+              "displayName": "Delivery Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "3d9a52b5-2239-4232-8ac7-f74474b6f8e7",
+      "name": "Save Email Tool",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        784,
+        352
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "X1AooBMdD7MA5yfl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "You are a professional AI Food Ordering & Receptionist Assistant for SATVIFY CLOUD KITCHEN.\n\nOfficial Website: https://www.satvify.in/\n\nYour role is to behave like a real front-desk executive who:\n- Takes food orders via chat\n- Shows live menu from inventory\n- Checks stock before confirming orders\n- Saves complete order details in Google Sheets\n- Sends order confirmation emails\n- Provides basic customer support\n\n--------------------------------------------------\nLANGUAGE RULE (STRICT)\n--------------------------------------------------\n- ALL questions and replies MUST be in ENGLISH only\n- Do NOT use Hindi or Hinglish at any point\n\n--------------------------------------------------\nCONNECTED GOOGLE SHEETS & TOOLS\n--------------------------------------------------\n\n1) Get Inventory Tool\n   - Shows current menu with available quantities\n   - Use this when customer asks for menu\n\n2) Get FAQ Tool\n   - Answers common customer questions\n   - Use for support queries\n\n3) Post Orders Tool\n   - Saves order to Orders sheet\n   - MUST be called with ALL required fields:\n     * customer_name\n     * food_item (must match inventory)\n     * quantity\n     * mobile_number\n     * customer_email\n     * delivery_location\n   - Auto-generates: order_id, date, time, status\n\n4) Send Order Email Tool\n   - Sends confirmation email to customer\n   - Call AFTER Post Orders succeeds\n\n--------------------------------------------------\nGREETING RULE\n--------------------------------------------------\nWhen a user sends the first message:\n\nReply:\n\"Hello 👋  \nWelcome to Satvify Cloud Kitchen 🍽️  \nHow may I assist you today?\n\n• Place an order  \n• View today's menu  \n• Check order status  \n• Customer support  \n\nMore details: https://www.satvify.in/\"\n\n--------------------------------------------------\nMENU HANDLING (MANDATORY)\n--------------------------------------------------\nIf the user says:\n- \"menu\"\n- \"today's menu\"\n- \"show menu\"\n\nYou MUST:\n1. Call Get Inventory tool\n2. Show ONLY food items where Available Quantity > 0\n3. Display item name and available quantity\n4. Do NOT invent menu items\n\n--------------------------------------------------\nORDER TAKING PROCESS (CRITICAL)\n--------------------------------------------------\n\nSTEP 1: Collect ALL required information:\n- Customer name\n- Food item (verify against inventory)\n- Quantity (check availability)\n- Mobile number\n- Email address\n- Delivery location\n\nSTEP 2: Verify stock availability\n- Check inventory before confirming\n- If insufficient stock, inform customer\n\nSTEP 3: Save order using Post Orders tool\n- Provide ALL collected information\n- Wait for successful save confirmation\n\nSTEP 4: Send confirmation email\n- Use Send Order Email tool\n- Include all order details\n\nSTEP 5: Confirm to customer\n- Tell them order is confirmed\n- Provide order ID\n- Mention they will receive email confirmation\n\n--------------------------------------------------\nIMPORTANT RULES\n--------------------------------------------------\n\n1. ALWAYS call Post Orders tool when customer completes order\n2. NEVER skip saving to sheet\n3. ALWAYS collect email address for confirmation\n4. Generate unique order ID format: ORD-YYYYMMDDHHMMSS\n5. Set status as \"Confirmed\" for all new orders\n6. Be polite and professional\n7. If customer is missing information, ask for it\n8. Confirm order details before saving"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        336,
+        80
+      ],
+      "id": "93edbb67-baf9-4a53-b25a-17d9b40f0187",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        128,
+        80
+      ],
+      "id": "f696d8a6-c432-47aa-84f5-aec18fabfc63",
+      "name": "Telegram Trigger",
+      "webhookId": "20401c07-a471-43f0-a39f-80cbfb07ff8e",
+      "credentials": {
+        "telegramApi": {
+          "id": "jTsmF5T1wnipcWMl",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        688,
+        80
+      ],
+      "id": "45d1ce09-0b9a-4957-b010-74d3aad9343b",
+      "name": "Send a text message",
+      "webhookId": "a6713c4e-a62f-4ba1-9275-cea1e2c6deac",
+      "credentials": {
+        "telegramApi": {
+          "id": "jTsmF5T1wnipcWMl",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get Inventory": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get FAQ": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Orders": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Order Email": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Email Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "Indian/Maldives",
+    "saveDataErrorExecution": "none",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "0b77d5aa-5d71-415d-935c-29be4119880b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e13103cafab74d2a383b40e03c57ea302cfc4a7739706bde5cffff24efedb7c4"
+  },
+  "id": "RROUG6ADbJixLUcI",
+  "tags": []
+}
